@@ -25,7 +25,7 @@ Dubbelklik op een groep met onderdelen (bv. "Filtreerende schelpdieren") om die 
 
 ```{r}
 # Alle knopen en pijlen komen uit de invultabel (zelfde map als dit script)
-tabel <- "Voedselweb_InvulTabel.xlsx"
+tabel <- "Voedselweb_InvulTabel_Render.xlsx"
 
 nodes <- as.data.frame(read_excel(tabel, sheet = "R_Nodes"))
 nodes <- nodes[!is.na(nodes$id), ]
