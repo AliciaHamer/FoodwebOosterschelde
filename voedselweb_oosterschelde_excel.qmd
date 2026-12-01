@@ -46,6 +46,10 @@ for (kol in c("group", "level")) {
   nodes[[kol]][leeg] <- nodes[[kol]][ouder[leeg]]
 }
 
+# alleen knopen met vinkje in 'actief' (leeg telt als aan), en pijlen tussen die knopen
+nodes <- nodes[!(nodes$actief %in% FALSE), ]
+edges <- edges[edges$from %in% nodes$id & edges$to %in% nodes$id, ]
+
 # interactiviteit: klik = highlight, dubbelklik = groep in-/uitklappen
 js <- r"---(
 function(el, x) {
