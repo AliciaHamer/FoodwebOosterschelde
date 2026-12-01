@@ -114,6 +114,17 @@ function(el, x) {
     setTimeout(teken, 0);
   });
 
+  // resetknop: alle groepen inklappen, markering weg, alles weer in beeld
+  var knop = document.createElement('button');
+  knop.textContent = 'Reset';
+  knop.style.marginBottom = '8px';
+  el.parentNode.insertBefore(knop, el);
+  knop.addEventListener('click', function() {
+    open = {};
+    net.unselectAll();
+    teken();
+  });
+
   teken();
 }
 )---"
