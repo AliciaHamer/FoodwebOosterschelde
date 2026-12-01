@@ -54,6 +54,10 @@ function(el, x) {
   var DIM = {background: '#F2F1ED', border: '#D3D1C7'};
   var alleNodes = JSON.parse(JSON.stringify(N.get()));    // alles uit de Excel
   var alleEdges = JSON.parse(JSON.stringify(E.get()));
+  // eigen pijlkleur uit de kolom 'kleur' in R_Edges (leeg = standaard grijs)
+  alleEdges.forEach(function(e) {
+    if (e.kleur) e.color = {color: e.kleur, highlight: e.kleur, hover: e.kleur};
+  });
   var byId = {}; alleNodes.forEach(function(n) { byId[n.id] = n; });
   var open = {};                                          // uitgeklapte groepen
 
@@ -83,7 +87,11 @@ function(el, x) {
               font: {color: on ? '#2C2C2A' : '#ABAAA4', size: (n.font && n.font.size) || 12}};
     }));
     E.update(E.map(function(e) {
-      return {id: e.id, color: {color: !aan ? E0.color : aan.edges.indexOf(e.id) > -1 ? E0.highlight : '#D3D1C7'}};
+      var eigen = e.kleur || E0.color;                     // eigen kleur, anders grijs
+      var c = !aan ? eigen
+            : aan.edges.indexOf(e.id) > -1 ? (e.kleur || E0.highlight)
+            : '#D3D1C7';
+      return {id: e.id, color: e.kleur ? {color: c, highlight: e.kleur, hover: e.kleur} : {color: c}};
     }));
   }
 
