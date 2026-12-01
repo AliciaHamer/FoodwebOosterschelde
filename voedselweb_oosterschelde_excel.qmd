@@ -12,11 +12,16 @@ library(visNetwork)
 library(readxl)
 ```
 
+Auteurs: Alicia Hamer, Jeroen Wijsman, Jildou Schotanus, Kerst Buis, Silvana Ciarelli
+
+Wenslijst:
+- Reset knop
+- Aan uit vinkjes in de tabel
+- Kleuren van pijltjes (see if it can be automatic with excel if_else equivalent)
 
 Gemaakt met de R-package visNetwork, voor meer informatie zie: 
 - https://cran.r-project.org/web/packages/visNetwork/vignettes/Introduction-to-visNetwork.html
 - https://datastorm-open.github.io/visNetwork/legend.html
-
 
 Trofische niveaus lopen van links (producenten/detritus) naar rechts (topconsumenten).
 Dubbelklik op een groep met onderdelen (bv. "Filtreerende schelpdieren") om die uit te klappen; dubbelklik op een onderdeel om hem weer in te klappen.
@@ -25,7 +30,7 @@ Dubbelklik op een groep met onderdelen (bv. "Filtreerende schelpdieren") om die 
 
 ```{r}
 # Alle knopen en pijlen komen uit de invultabel (zelfde map als dit script)
-tabel <- "Voedselweb_InvulTabel_Render.xlsx"
+tabel <- "InvulTabellen/Voedselweb_InvulTabel_Render.xlsx"
 
 nodes <- as.data.frame(read_excel(tabel, sheet = "R_Nodes"))
 nodes <- nodes[!is.na(nodes$id), ]
