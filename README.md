@@ -2,11 +2,9 @@
 
 Een interactief overzicht van het voedselweb van de Oosterschelde: welke groepen organismen er zijn, wie wie eet en, waar dat bekend is, hoeveel. Het voedselweb is een gezamenlijk raamwerk van Wageningen Marine Research en Rijkswaterstaat. Het wordt stap voor stap aangevuld met gegevens uit literatuur en monitoring: eerst de verbindingen, daarna waar mogelijk de getallen.
 
-![Voorbeeld van het voedselweb](figuren/voedselweb.png)
-
 ## Het voedselweb bekijken
 
-Open `voedselweb_oosterschelde_excel.html` in een webbrowser. Je hebt er geen andere software voor nodig, en het bestand werkt ook zonder internet.
+Bekijk het voedselweb online: [Voedselweb Oosterschelde](https://aliciahamer.github.io/FoodwebOosterschelde/voedselweb_oosterschelde_excel.html). Je kunt het HTML-bestand ook downloaden en in een webbrowser openen; het werkt ook zonder internet.
 
 | Actie | Wat er gebeurt |
 |---|---|
